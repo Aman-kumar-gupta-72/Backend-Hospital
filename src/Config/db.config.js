@@ -1,6 +1,8 @@
 import mangoose from "mongoose"
+import dotenv from "dotenv"
 
-export const ConectDb= async()=>{
+dotenv.config()
+export const ConnectDb= async()=>{
     try {
         console.log("🚀 Database ko jagaya ja raha hai, chai pilao...");
         await mangoose.connect(process.env.MONGO_URL)

@@ -1,28 +1,33 @@
 import express from "express";
 import {
-  createPatient,
+  createPatient, 
   getAllPatients,
   getPatientById,
   updatePatient,
   deletePatient,
+  getPatientByUserId,
 } from "../Controler/patientController.js";
 import { authenticateToken, authorize } from "../Middleware/auth.js";
+import { bookAppointment, getMyAppointments } from "../Controler/Appointment.js";
 
 const router = express.Router();
 
 // Create patient (Admin, Doctor)
-router.post("/", authenticateToken, authorize("admin", "doctor"), createPatient);
+router.post("/", createPatient);
 
-// Get all patients (Admin, Doctor)
-router.get("/", authenticateToken, authorize("admin", "doctor"), getAllPatients);
+//Get appointment by Id
+router.get("/my/app", authenticateToken, authorize("patient"), getMyAppointments)
 
 // Get single patient (Admin, Doctor)
-router.get("/:id", authenticateToken, authorize("admin", "doctor"), getPatientById);
+router.get("/:id", authenticateToken, getPatientById);
 
 // Update patient (Admin, Doctor)
-router.put("/:id", authenticateToken, authorize("admin", "doctor"), updatePatient);
+router.put("/:id", authenticateToken, authorize("patient"), updatePatient);
 
-// Delete patient (Admin only)
-router.delete("/:id", authenticateToken, authorize("admin"), deletePatient);
+//book appointment
+router.post("/book", authenticateToken, authorize("patient"), bookAppointment)
+
+//Find by user Id
+router.get("/user/:userId", authenticateToken, getPatientByUserId);
 
 export default router;

@@ -1,6 +1,6 @@
 import TryCatch from "../Middleware/TryCatch.js";
-import { User } from "../Model/User.js";
-import bcrypt from "bcrypt";
+import User from "../Model/User.js";
+import bcrypt from "bcrypt";  
 import jwt from "jsonwebtoken";
 
 /**

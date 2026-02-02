@@ -8,5 +8,5 @@ router.post("/register", registerUser);
 
 // Login (returns JWT)
 router.post("/login", loginUser);
-
+ 
 export default router;

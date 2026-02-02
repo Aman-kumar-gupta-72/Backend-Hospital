@@ -8,10 +8,12 @@ export const authenticateToken = (req, res, next) => {
     return res.status(401).json({ message: "Access token required" });
   }
 
-  jwt.verify(token, process.env.JWT_SECRET || "your_secret_key", (err, user) => {
+  jwt.verify(token, process.env.JWT_SEC || "your_secret_key", (err, user) => {
     if (err) {
       return res.status(403).json({ message: "Invalid or expired token" });
     }
+    // console.log("JWT payload:", user);
+
     req.user = user;
     next();
   });
